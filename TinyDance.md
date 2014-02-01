@@ -29,9 +29,11 @@ BVHの回転をTinyに適用する方法を考えます。回転無しのTinyの
 ![O2](http://chart.apis.google.com/chart?cht=tx&chl=O_2)が肩、
 ![O3](http://chart.apis.google.com/chart?cht=tx&chl=O_3)が腕です。ここで腕を振るアニメをするとします。
 
-![no rot](http://chart.apis.google.com/chart?cht=tx&chl=T_3%20%3D%20O_3%20%5Ctimes%20R_2%20%5Ctimes%20O_2%20%5Ctimes%20O_1)
+![x rot](http://chart.apis.google.com/chart?cht=tx&chl=T_3%20%3D%20O_3%20%5Ctimes%20R_2%20%5Ctimes%20O_2%20%5Ctimes%20O_1)
 
-腕と肩の間に回転のアニメーションが入りました。この回転はTiny.xファイルで定義されているものであるならこのままでいいですが、BVHで定義されているとローカル軸の方向の違いで意図した結果になりません。
+腕と肩の間に回転のアニメーションが入りました。この回転はTiny.xファイルで定義されているものであるならこのままでいいですが、BVHで定義されているとローカル軸の方向の違いで意図した結果になりません。そこで、以下のようにします。
+
+![bvh rot](http://chart.apis.google.com/chart?cht=tx&chl=T_3%20%3D%20O_3%20%5Ctimes%20W_3%5Ctimes%20B_2%20%5Ctimes%20W_3%5E%7B-1%7D%20%5Ctimes%20O_2%5Ctimes%20O_1)
 
 ### ボーンの構造が違う
 
