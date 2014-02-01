@@ -3,7 +3,12 @@
 BVHの最初のフレームは直立姿勢ですが、なぜか背中が徐々に曲がったり、おじぎで足がくっついたりします。
 
 ![wrong](DXMathAccuracy_wrong.png)
+
+左右の足が重なってしまいました。
+
 ![wrong2](DXMathAccuracy_wrong2.png)
+
+直立姿勢ですが、背中が左のほうに曲がっているのがわかるでしょうか。
 
 rev b7997721e8a369bc92042a83e39d13ffbca46702
 
@@ -12,4 +17,5 @@ rev b7997721e8a369bc92042a83e39d13ffbca46702
 
 ![fixed](DXMathAccuracy_fixed.png)
 ![fixed2](DXMathAccuracy_fixed2.png)
-rev 8108b7c8b2ccc2b4f4c8484f5d91aeff2167cc68
+
+rev 6fd833a068c39d08d97dc53b292e6ff20e7b6d73
