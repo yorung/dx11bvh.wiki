@@ -25,3 +25,20 @@ rev b7997721e8a369bc92042a83e39d13ffbca46702
 XMQuaternionRotationMatrix（又はQuaternion::CreateFromRotationMatrix）を自作のものに変えたところで改善しました。
 
 rev 6fd833a068c39d08d97dc53b292e6ff20e7b6d73
+
+### 疑問
+
+標準で提供されているものがそんなに精度が悪いだろうかという疑問が湧きます。
+しかし、"DirectXMath 精度" "Directxmath accuracy"で検索しても、特に何もみつかりません。
+
+DirectXMathはSSEを使っています。もしかしてSSEの問題ではないかと思いました。SSE_XM_NO_INTRINSICS_ マクロを定義することでSSEを無効にしてコンパイルできます。やってみました。なぜかSpriteBatchでリンクエラーがでるので、関連コードを削除してリンクしてみます。
+
+結局SSEは関係ないようでしたが、SSEを切ることでBVH側のアニメーションが壊れて出てきました。
+
+### 解決
+
+結論からいうと、XMQuaternionRotationMatrix にスケーリングが入った行列を渡していて、結果が未定義になっていました。Tiny.xのアニメーションには回転だけではなく微妙なスケーリングが入っています。スケーリングを除去してXMQuaternionRotationMatrixを実行することで正しい結果が得られました。
+
+http://msdn.microsoft.com/en-us/library/windows/desktop/microsoft.directx_sdk.quaternion.xmquaternionrotationmatrix(v=vs.85).aspx
+リファレンスに書いてありますね。
+
