@@ -33,7 +33,9 @@ BVHの回転をTinyに適用する方法を考えます。回転無しのTinyの
 
 腕と肩の間に回転のアニメーションが入りました。この回転はTiny.xファイルで定義されているものであるならこのままでいいですが、BVHで定義されているとローカル軸の方向の違いで意図した結果になりません。そこで、以下のようにします。
 
-![bvh rot](http://chart.apis.google.com/chart?cht=tx&chl=T_3%20%3D%20O_3%20%5Ctimes%20W_3%5Ctimes%20B_2%20%5Ctimes%20W_3%5E%7B-1%7D%20%5Ctimes%20O_2%5Ctimes%20O_1)
+![bvh rot](http://chart.apis.google.com/chart?cht=tx&chl=T_3%20%3D%20O_3%20%5Ctimes%20W_2%5Ctimes%20B_2%20%5Ctimes%20W_2%5E%7B-1%7D%20%5Ctimes%20O_2%5Ctimes%20O_1)
+
+![W2](http://chart.apis.google.com/chart?cht=tx&chl=W_2)は、ワールド座標系でのTinyの肩のTスタンスの回転方向です。その逆行列で一旦Tinyのローカル軸を打ち消したあとにBVHの回転を適用し、![W2](http://chart.apis.google.com/chart?cht=tx&chl=W_2)でtinyのローカル軸を元に戻しています。
 
 ### ボーンの構造が違う
 
