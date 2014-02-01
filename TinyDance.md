@@ -23,8 +23,15 @@ xファイルはローカル軸の方向が定義されています。Tiny.xの�
 
 BVHの回転をTinyに適用する方法を考えます。回転無しのTinyの行列を以下と仮定します。
 
-![no rot](http://chart.apis.google.com/chart?cht=tx&chf=bg,s,ffffff00&chco=000000ff&chs=20&chl=T_3%20%3D%20O_3%20%5Ctimes%20O_2%20%5Ctimes%20O_1)
+![no rot](http://chart.apis.google.com/chart?cht=tx&chl=T_3%20%3D%20O_3%20%5Ctimes%20O_2%20%5Ctimes%20O_1)
 
+![O1](http://chart.apis.google.com/chart?cht=tx&chl=O_1)が胴体、
+![O2](http://chart.apis.google.com/chart?cht=tx&chl=O_2)が肩、
+![O3](http://chart.apis.google.com/chart?cht=tx&chl=O_3)が腕です。ここで腕を振るアニメをするとします。
+
+![no rot](http://chart.apis.google.com/chart?cht=tx&chl=T_3%20%3D%20O_3%20%5Ctimes%20R_2%20%5Ctimes%20O_2%20%5Ctimes%20O_1)
+
+腕と肩の間に回転のアニメーションが入りました。この回転はTiny.xファイルで定義されているものであるならこのままでいいですが、BVHで定義されているとローカル軸の方向の違いで意図した結果になりません。
 
 ### ボーンの構造が違う
 
