@@ -1,4 +1,4 @@
-## DirectXMath の精度が低いかもしれない問題
+## DirectXMath の精度かと悩まされたバグ
 
 ### 解消できない誤差
 
@@ -40,5 +40,7 @@ DirectXMathはSSEを使っています。もしかしてSSEの問題ではない
 結論からいうと、XMQuaternionRotationMatrix にスケーリングが入った行列を渡していて、結果が未定義になっていました。Tiny.xのアニメーションには回転だけではなく微妙なスケーリングが入っています。スケーリングを除去してXMQuaternionRotationMatrixを実行することで正しい結果が得られました。
 
 http://msdn.microsoft.com/en-us/library/windows/desktop/microsoft.directx_sdk.quaternion.xmquaternionrotationmatrix(v=vs.85).aspx
+
 リファレンスに書いてありますね。
 
+SSEを切った場合明らかに壊れた結果が出力されましたが、SSEをONにしていると一見正しいような結果が得られていて、原因の究明に時間が掛かりました。
