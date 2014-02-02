@@ -2,7 +2,7 @@
 
 ### BVHの行列をそのまま渡してみる
 
-似たような名前のボーンを探して、同じものであるとみなして渡してみます。
+似たような名前のボーンを探して、同じものであるとみなして渡してみますが、案の定表示結果が壊れました。
 
 ### Tiny.xはLとRが逆
 
@@ -35,7 +35,12 @@ BVHの回転をTinyに適用する方法を考えます。回転無しのTinyの
 
 ![bvh rot](http://chart.apis.google.com/chart?cht=tx&chl=T_3%20%3D%20O_3%20%5Ctimes%20W_2%5Ctimes%20B_2%20%5Ctimes%20W_2%5E%7B-1%7D%20%5Ctimes%20O_2%5Ctimes%20O_1)
 
-![W2](http://chart.apis.google.com/chart?cht=tx&chl=W_2)は、ワールド座標系でのTinyの肩のTスタンスの回転方向です。その逆行列で一旦Tinyのローカル軸を打ち消したあとにBVHの回転を適用し、![W2](http://chart.apis.google.com/chart?cht=tx&chl=W_2)でtinyのローカル軸を元に戻しています。
+![W2](http://chart.apis.google.com/chart?cht=tx&chl=W_2)は、TinyのTスタンスの肩のローカル軸の方向をワールド座標系から見た回転方向です。その逆行列![W2](http://chart.apis.google.com/chart?cht=tx&chl=W_2%5E%7B-1%7D)で一旦Tinyのローカル軸を打ち消したあとにBVHの回転を適用し、![W2](http://chart.apis.google.com/chart?cht=tx&chl=W_2)でtinyのローカル軸を元に戻しています。
+
+なぜワールド座標系からローカル軸の方向を見るかというと、以下の理由からです。
+* BVHのTスタンスのローカル軸の向きがワールド座標系の向きと一致
+* TinyのTスタンスのローカル軸の向きとワールド座標系の向きの差分が、TinyとBVHのローカル軸の差分となる
+
 
 ### ボーンの構造が違う
 
