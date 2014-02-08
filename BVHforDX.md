@@ -1,3 +1,5 @@
+DirectXの行列でBVHをつかう時の注意点
+
 BVHのフォーマットは階層構造を成しており、各階層は更に位置（OFFSET/Xposition/Yposition/Zposition)と回転（Xrotation/Yrotation/Zrotation)の各要素に分かれます。
 
 重要なのは掛ける順番で、例えば以下のような行が親から孫まで３階層にわたって続いたとします。
